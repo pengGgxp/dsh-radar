@@ -1,0 +1,29 @@
+{
+  "name": "@pengggxp/dsh-radar",
+  "version": "0.3.1",
+  "description": "Track selected local sessions across projects in DeepSeek Harness with quiet, deduplicated reminders and native session links.",
+  "author": "pengGgxp",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pengGgxp/dsh-radar.git"
+  },
+  "keywords": ["dsh", "deepseek-harness", "sessions", "radar", "plugin"],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "src", "cordis.patch.yml", "locale/*.json", "icon.svg", "build.mjs", "test", "docs/radar.svg"],
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "engines": { "dsh": ">=0.2.3-alpha.3 <0.3.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true }
+  }
+}
